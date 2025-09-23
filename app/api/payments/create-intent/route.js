@@ -4,11 +4,23 @@ import { NextResponse } from 'next/server';
 import { connectDB } from '../../../../lib/db.js';
 import jwt from 'jsonwebtoken';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID,
-  key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
+// Initialize payment providers conditionally
+const getStripe = () => {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('STRIPE_SECRET_KEY not configured');
+  }
+  return new Stripe(process.env.STRIPE_SECRET_KEY);
+};
+
+const getRazorpay = () => {
+  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+    throw new Error('Razorpay credentials not configured');
+  }
+  return new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
+  });
+};
 
 export async function POST(request) {
   try {
@@ -49,6 +61,7 @@ export async function POST(request) {
     switch (paymentMethod) {
       case 'stripe':
         // Create Stripe Payment Intent
+        const stripe = getStripe();
         paymentIntent = await stripe.paymentIntents.create({
           amount: Math.round(amount * 100), // Convert to paise/cents
           currency: currency.toLowerCase(),
@@ -69,6 +82,7 @@ export async function POST(request) {
 
       case 'razorpay':
         // Create Razorpay Order
+        const razorpay = getRazorpay();
         const razorpayOrder = await razorpay.orders.create({
           amount: Math.round(amount * 100), // Convert to paise
           currency: currency.toUpperCase(),
