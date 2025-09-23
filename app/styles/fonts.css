@@ -1,0 +1,15 @@
+@font-face {
+  font-family: 'Melino';
+  src: url('../../melino/Medino-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OctagonPoint';
+  src: url('../../OCTAGONSPOINT.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+} 
