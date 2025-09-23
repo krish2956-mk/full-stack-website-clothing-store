@@ -12,7 +12,10 @@ export const GET = asyncHandler(async (request) => {
     return createErrorResponse(authResult.error, 401);
   }
 
-  await connectDB();
+  const dbConnection = await connectDB();
+  if (!dbConnection) {
+    return createErrorResponse('Database connection not available', 503);
+  }
 
   const { searchParams } = new URL(request.url);
   const period = searchParams.get('period') || '30'; // days
