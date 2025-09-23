@@ -27,7 +27,7 @@ const Navbar = () => {
             <div className="flex items-center flex-shrink-0">
               <Link href="/" className="flex items-center space-x-1 pl-0">
                 <span className="tracking-wider font-octagon text-base sm:text-lg lg:text-xl">GOLDEN</span>
-                <span className="text-[#FFD700] font-melino text-base sm:text-lg lg:text-xl">THREAD</span>
+                <span className="text-[#FFD700] font-aqua text-base sm:text-lg lg:text-xl">THREAD</span>
               </Link>
             </div>
 

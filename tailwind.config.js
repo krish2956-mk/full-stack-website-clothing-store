@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        melino: ['Melino', 'serif'],
+        aqua: ['Aqua', 'serif'],
         octagon: ['OctagonPoint', 'sans-serif'],
       },
     },

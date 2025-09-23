@@ -28,7 +28,7 @@ const Hero = () => {
         <div className="inline-block bg-white/10 px-6 md:px-8 py-3 md:py-4 border border-white">
           <h1 className="text-3xl md:text-5xl lg:text-6xl text-white pt-2 md:pt-3 mb-4 md:mb-6">
             <span className="tracking-wider font-octagon">Golden</span>{" "}
-            <span className="text-[#FFD700] font-melino">Thread</span>
+            <span className="text-[#FFD700] font-aqua">Thread</span>
           </h1>
         </div>
         <p className="mt-4 md:mt-6 text-lg md:text-xl text-gray-200 max-w-3xl">
