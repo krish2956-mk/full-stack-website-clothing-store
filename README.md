@@ -1,5 +1,6 @@
 ## Golden Thread - Clothing Store
 
+<<<<<<< HEAD
 An enterprise-grade e-commerce web app built with Next.js (App Router) for a luxury fashion store.
 
 ### Tech Stack
@@ -11,12 +12,23 @@ An enterprise-grade e-commerce web app built with Next.js (App Router) for a lux
 - Joi validation
 - Nodemailer for emails
 - Industry-standard middleware and logging
+=======
+An e-commerce web app built with Next.js (App Router) for a luxury fashion store.
+
+### Tech Stack
+- Next.js 13+ (App Router)
+- React
+- Tailwind CSS
+- MongoDB + Mongoose
+- JWT authentication (HTTP-only compatible API)
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
 
 ### Project Structure
 ```
 app/
   api/
     auth/
+<<<<<<< HEAD
       login/route.js         # Enhanced login with rate limiting
       signup/route.js        # Enhanced signup with validation
     products/
@@ -26,10 +38,15 @@ app/
       dashboard/route.js     # Admin analytics dashboard
     cart/route.js            # Cart management
     orders/route.js          # Order processing
+=======
+      login/route.js
+      signup/route.js
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
   components/
   context/
     AuthContext.js
     CartContext.js
+<<<<<<< HEAD
   models/
     User.js                  # Enhanced user model
     Product.js               # Comprehensive product model
@@ -45,16 +62,28 @@ lib/
   logger.js                  # Comprehensive logging system
 docs/
   API.md                     # Complete API documentation
+=======
+  layout.jsx
+  page.jsx
+lib/
+  db.js
+models/
+  User.js
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
 ```
 
 ### Prerequisites
 - Node.js 18+
 - MongoDB connection string
+<<<<<<< HEAD
 - SMTP credentials (optional, for emails)
+=======
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
 
 ### Environment Variables
 Create a `.env.local` in the project root with:
 ```
+<<<<<<< HEAD
 # Required
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
@@ -68,6 +97,10 @@ FRONTEND_URL=http://localhost:3000
 
 # Optional (Logging)
 LOG_LEVEL=INFO
+=======
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
 ```
 
 ### Installation
@@ -82,6 +115,7 @@ npm run dev
 ```
 Then open `http://localhost:3000`.
 
+<<<<<<< HEAD
 ### Industry-Ready Features
 
 #### Security & Authentication
@@ -150,6 +184,16 @@ Then open `http://localhost:3000`.
 - GET `/api/admin/dashboard` - Analytics dashboard (Admin)
 
 See `docs/API.md` for complete API documentation.
+=======
+### Auth API
+- POST `/api/auth/login`
+  - body: `{ email, password }`
+  - returns: `{ token, user: { id, name, email, role } }`
+
+- POST `/api/auth/signup`
+  - body: `{ name, email, password }`
+  - returns: `{ token, user: { id, name, email, role } }`
+>>>>>>> 13832f58cee5dd212948586ad3c7364d8d9c9624
 
 ### Contexts
 - `AuthContext`: `useAuth()` exposes `{ user, login, signup, logout, loading }` and persists `token`/`user` in `localStorage`.
